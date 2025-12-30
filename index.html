@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>熊出没 - 官方主题网站</title>
+    <style>
+        /* 全局样式初始化 统一页面样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f5f9f2;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .title {
+            text-align: center;
+            padding: 40px 0 20px;
+            font-size: 32px;
+            color: #0f8838;
+            font-weight: bold;
+        }
+        .title span {
+            color: #e67e22;
+        }
+
+        /* 头部导航栏样式 - 固定顶部+背景渐变 */
+        header {
+            background: linear-gradient(to right, #0f8838, #1db954);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .logo img {
+            height: 50px;
+            vertical-align: middle;
+        }
+        .nav-list {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-list li a {
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .nav-list li a:hover {
+            background-color: #fff;
+            color: #0f8838;
+        }
+
+        /* 轮播图样式 - 熊出没主视觉轮播 */
+        .banner {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+        .banner-box {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            animation: bannerPlay 15s linear infinite;
+        }
+        .banner-box:hover {
+            animation-play-state: paused;
+        }
+        .banner-item {
+            width: 100%;
+            height: 100%;
+        }
+        .banner-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @keyframes bannerPlay {
+            0%,25% {margin-left: 0;}
+            33%,58% {margin-left: -100%;}
+            66%,100% {margin-left: -200%;}
+        }
+
+        /* 关于熊出没 简介板块 */
+        .about {
+            background-color: #fff;
+            padding: 30px 0;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(15,136,56,0.1);
+        }
+        .about-text {
+            font-size: 18px;
+            text-indent: 2em;
+            line-height: 2;
+            color: #555;
+            padding: 0 20px;
+        }
+
+        /* 主要角色介绍板块 */
+        .character {
+            padding: 20px 0;
+        }
+        .char-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 25px;
+        }
+        .char-item {
+            width: 280px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .char-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(15,136,56,0.2);
+        }
+        .char-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .char-info {
+            padding: 15px;
+            text-align: center;
+        }
+        .char-name {
+            font-size: 22px;
+            color: #0f8838;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .char-desc {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* 经典剧集板块 */
+        .play {
+            background-color: #fff;
+            padding: 30px 0;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(15,136,56,0.1);
+        }
+        .play-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .play-item {
+            width: 220px;
+            padding: 15px;
+            border-left: 4px solid #e67e22;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .play-item:hover {
+            background-color: #f0f8f3;
+        }
+        .play-item h3 {
+            color: #e67e22;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        .play-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 经典语录板块 */
+        .words {
+            padding: 20px 0;
+        }
+        .words-box {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(15,136,56,0.1);
+        }
+        .words-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .words-item {
+            width: 45%;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f0f8f3;
+            font-size: 16px;
+            color: #333;
+        }
+        .words-item span {
+            color: #0f8838;
+            font-weight: bold;
+        }
+
+        /* 图片画廊板块 */
+        .gallery {
+            background-color: #fff;
+            padding: 30px 0;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(15,136,56,0.1);
+        }
+        .gallery-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .gallery-item {
+            width: 220px;
+            height: 160px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+
+        /* 留言板板块 */
+        .message {
+            padding: 20px 0 40px;
+        }
+        .message-box {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(15,136,56,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message-form input, .message-form textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+        .message-form input:focus, .message-form textarea:focus {
+            border-color: #0f8838;
+        }
+        .message-form textarea {
+            height: 150px;
+            resize: none;
+        }
+        .submit-btn {
+            width: 150px;
+            padding: 12px;
+            background-color: #0f8838;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #1db954;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #0f8838;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        footer p {
+            font-size: 16px;
+        }
+
+        /* 响应式适配 - 平板/手机端兼容 */
+        @media (max-width: 768px) {
+            .banner {height: 300px;}
+            .nav-list {gap: 15px;}
+            .nav-list li a {font-size: 16px;}
+            .words-item {width: 100%;}
+            .char-item {width: 90%;}
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">熊出没 · 伴我成长</div>
+                <ul class="nav-list">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#about">关于熊出没</a></li>
+                    <li><a href="#character">主要角色</a></li>
+                    <li><a href="#play">经典剧集</a></li>
+                    <li><a href="#words">经典语录</a></li>
+                    <li><a href="#gallery">图片画廊</a></li>
+                    <li><a href="#message">留言板</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 轮播图区域 -->
+    <section class="banner" id="home">
+        <div class="banner-box">
+            <div class="banner-item"><img src="img/背景2.jpg" alt="熊出没海报1"></div>
+            <div class="banner-item"><img src="img/背景3.jpg" alt="熊出没海报2"></div>
+            <div class="banner-item"><img src="img/背景4.jpg" alt="熊出没海报3"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- 关于熊出没 -->
+        <section class="about" id="about">
+            <h2 class="title">关于<span>熊出没</span></h2>
+            <p class="about-text">
+                《熊出没》是华强方特（深圳）动漫有限公司制作的原创动画系列作品，首播于2012年，至今已陪伴大家十余年。故事主要讲述了在东北的狗熊岭中，森林保护者熊大、熊二两兄弟，为了保护自己的家园和森林，与前来砍伐树木、盗取资源的光头强展开的一系列搞笑又温馨的对决。整部动画充满了正能量，不仅有幽默搞笑的剧情，更传递了保护自然、爱护环境、团结友爱、勇敢善良的美好品质。熊出没系列还推出了多部大电影，每一部都收获了超高的口碑和票房，成为了中国国产动画的经典之作，深受小朋友和大朋友们的喜爱。
+            </p>
+        </section>
+
+        <!-- 主要角色介绍 -->
+        <section class="character" id="character">
+            <h2 class="title">主要<span>角色</span></h2>
+            <div class="char-list">
+                <div class="char-item">
+                    <img src="img/熊大.png" alt="熊大">
+                    <div class="char-info">
+                        <h3 class="char-name">熊大</h3>
+                        <p class="char-desc">熊大是熊二的哥哥，性格聪明机智、沉稳冷静，有勇有谋。作为森林的守护者，熊大总能想出各种办法阻止光头强砍树，是狗熊岭的“智多星”，非常爱护弟弟熊二。</p>
+                    </div>
+                </div>
+                <div class="char-item">
+                    <img src="img/熊二.png" alt="熊二">
+                    <div class="char-info">
+                        <h3 class="char-name">熊二</h3>
+                        <p class="char-desc">熊二是熊大的弟弟，性格憨厚可爱、心地善良，最喜欢吃蜂蜜和各种美食。虽然有时候会偷懒、犯迷糊，但关键时刻总会和哥哥一起保护森林，是大家的开心果。</p>
+                    </div>
+                </div>
+                <div class="char-item">
+                    <img src="img/光头强.png" alt="光头强">
+                    <div class="char-info">
+                        <h3 class="char-name">光头强</h3>
+                        <p class="char-desc">光头强是一名伐木工，也是故事的核心角色之一。他身材瘦小，聪明能干，经常发明各种工具砍树，但每次都被熊大熊二打败。内心善良，本质不坏，只是为了生活努力工作。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经典剧集 -->
+        <section class="play" id="play">
+            <h2 class="title">经典<span>剧集</span></h2>
+            <div class="play-list">
+                <div class="play-item">
+                    <h3>熊出没之春日对对碰</h3>
+                    <p>春天的狗熊岭生机盎然，熊大熊二和光头强的搞笑对决继续上演，守护春日森林的美好。</p>
+                </div>
+                <div class="play-item">
+                    <h3>熊出没之夏日连连看</h3>
+                    <p>夏日炎炎，狗熊岭充满欢乐，光头强想各种办法避暑砍树，熊兄弟则开启夏日保卫战。</p>
+                </div>
+                <div class="play-item">
+                    <h3>熊出没之秋日团团转</h3>
+                    <p>金秋时节，狗熊岭硕果累累，光头强为了过冬准备砍树囤粮，熊兄弟开启护秋行动。</p>
+                </div>
+                <div class="play-item">
+                    <h3>熊出没之冬日乐翻天</h3>
+                    <p>寒冬来临，狗熊岭白雪皑皑，光头强和熊兄弟在冰天雪地里展开趣味对决，温暖又搞笑。</p>
+                </div>
+                <div class="play-item">
+                    <h3>熊出没之探险日记</h3>
+                    <p>赵琳来到狗熊岭寻找虎妞，和熊大熊二、光头强组成探险小队，开启惊险又温暖的冒险。</p>
+                </div>
+                <div class="play-item">
+                    <h3>熊出没之怪兽计划</h3>
+                    <p>天才威发明无敌怪兽，企图占领狗熊岭，熊大熊二和光头强联手对抗，守护家园和平。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经典语录 -->
+        <section class="words" id="words">
+            <h2 class="title">经典<span>语录</span></h2>
+            <div class="words-box">
+                <div class="words-list">
+                    <div class="words-item"><span>熊大：</span>保护森林，熊熊有责！</div>
+                    <div class="words-item"><span>熊二：</span>俺的蜂蜜，俺的坚果，俺的小蝴蝶！</div>
+                    <div class="words-item"><span>光头强：</span>惹我光头强，揍你没商量！</div>
+                    <div class="words-item"><span>熊大：</span>熊二，你能不能长点心啊！</div>
+                    <div class="words-item"><span>熊二：</span>蜂蜜，甜甜的，真好吃！</div>
+                    <div class="words-item"><span>光头强：</span>又被这两头熊给耍了！</div>
+                    <div class="words-item"><span>赵琳：</span>动物是我们最好的朋友，我们要保护它们。</div>
+                    <div class="words-item"><span>熊大：</span>只要我们团结起来，就没有解决不了的困难。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图片画廊 -->
+        <section class="gallery" id="gallery">
+            <h2 class="title">精彩<span>瞬间</span></h2>
+            <div class="gallery-list">
+                <div class="gallery-item"><img src="img/1.jpg" alt="熊出没图片1"></div>
+                <div class="gallery-item"><img src="img/2.jpg" alt="熊出没图片2"></div>
+                <div class="gallery-item"><img src="img/3.jpg" alt="熊出没图片3"></div>
+                <div class="gallery-item"><img src="img/4.jpg" alt="熊出没图片4"></div>
+                <div class="gallery-item"><img src="img/5.jpg" alt="熊出没图片5"></div>
+                <div class="gallery-item"><img src="img/6.png" alt="熊出没图片6"></div>
+                <div class="gallery-item"><img src="img/背景.jpg" alt="熊出没图片7"></div>
+                <div class="gallery-item"><img src="img/7.jpg" alt="熊出没图片8"></div>
+            </div>
+        </section>
+
+        <!-- 留言板 -->
+        <section class="message" id="message">
+            <h2 class="title">粉丝<span>留言板</span></h2>
+            <div class="message-box">
+                <form class="message-form" onsubmit="alert('留言成功！谢谢你的喜欢～');return false;">
+                    <input type="text" placeholder="请输入你的名字" required>
+                    <input type="text" placeholder="请输入你的联系方式" required>
+                    <textarea placeholder="请写下你想对熊出没说的话..." required></textarea>
+                    <button type="submit" class="submit-btn">提交留言</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>熊出没主题网站 &copy; 2025 24计一智瑞峰期末作业 | 保护森林，人人有责</p>
+    </footer>
+
+    <script>
+        // 平滑滚动效果 - 点击导航栏跳转到对应板块无卡顿
+        document.querySelectorAll('.nav-list li a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
